@@ -59,7 +59,7 @@ export function renderMobileSheet() {
     }
 
     cardBody.innerHTML = `
-      <div class="mobile-card-ocr">${b.ocr_text || '(no text detected)'}</div>
+      ${b.ocr_text ? `<div class="mobile-card-ocr">${b.ocr_text}</div>` : ''}
       ${mobileCompanyHtml}
       <div class="mobile-card-meta"><span style="${catStyle(b.category)};padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600;">${b.category || '?'}</span> · ${formatDate(b.captured_at)}</div>`;
 
@@ -95,10 +95,12 @@ export function renderMobileSheet() {
       wrap.addEventListener('click', e => { e.stopPropagation(); openLightbox(b.image_url); });
       expanded.appendChild(wrap);
     }
-    const ocrDiv = document.createElement('div');
-    ocrDiv.className = 'mobile-expanded-ocr';
-    ocrDiv.textContent = b.ocr_text || '(no text detected)';
-    expanded.appendChild(ocrDiv);
+    if (b.ocr_text) {
+      const ocrDiv = document.createElement('div');
+      ocrDiv.className = 'mobile-expanded-ocr';
+      ocrDiv.textContent = b.ocr_text;
+      expanded.appendChild(ocrDiv);
+    }
 
     const metaDiv = document.createElement('div');
     metaDiv.className = 'mobile-expanded-meta';

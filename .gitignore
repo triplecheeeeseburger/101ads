@@ -50,3 +50,12 @@ preview-crop.html
 preview-crop-standalone.html
 
 preview-stats.html
+
+# Private ops file — never commit
+*.local.md
+
+# Local timestamped backups
+index.html.bak-*
+
+# ─── Local DB + photo backups — NEVER commit (≈112MB of images) ───
+backups/

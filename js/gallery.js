@@ -53,7 +53,7 @@ export function renderGallery() {
     body.innerHTML = `
       <span class="card-category" style="${catStyle(b.category)}">${b.category || 'Uncategorized'}</span>
       ${companyHtml}
-      <div class="card-ocr">${b.ocr_text || '(no text detected)'}</div>
+      ${b.ocr_text ? `<div class="card-ocr">${b.ocr_text}</div>` : ''}
       <div class="card-meta">${b.address ? b.address.split(',')[0] : `${(b.latitude || 0).toFixed(4)}, ${(b.longitude || 0).toFixed(4)}`} · ${formatDate(b.captured_at)}</div>`;
 
     card.appendChild(imgDiv);
@@ -136,7 +136,7 @@ export function renderDetailPopup() {
         ${lurl ? `<img class="bb-company-logo" src="${lurl}" alt="" onerror="this.style.display='none'">` : ''}
         ${nameTag}
       </div>` : ''}
-      <div class="bb-ocr">${b.ocr_text || '(no text detected)'}</div>
+      ${b.ocr_text ? `<div class="bb-ocr">${b.ocr_text}</div>` : ''}
       <div class="bb-meta"><span>📍 ${where}</span><span>${formatDate(b.captured_at)}</span></div>
     </div>`;
 
