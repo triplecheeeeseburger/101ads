@@ -33,8 +33,23 @@ export function findByShortId(list, raw) {
   return hits.length === 1 ? hits[0] : null;
 }
 
-/** Read ?b= (or a legacy #b=) from the current URL. */
+/**
+ * Read ?b= (or a legacy #b=) from the current URL.
+ *
+ * Also catches /b/<id>/ itself. That path only reaches the app when its
+ * static share page doesn't exist yet - a billboard published since the last
+ * share-pages build - and the host falls back to index.html. Rewrite it to
+ * /?b=<id> so the link still opens the right billboard instead of a dead page.
+ */
 export function linkedIdFromUrl() {
+  const p = location.pathname.match(/^\/b\/([0-9a-f-]{6,36})\/?$/i);
+  if (p) {
+    const url = new URL(location.href);
+    url.pathname = '/';
+    url.searchParams.set('b', p[1].toLowerCase());
+    history.replaceState(history.state, '', url);
+    return p[1];
+  }
   const q = new URLSearchParams(location.search).get('b');
   if (q) return q;
   const m = location.hash.match(/^#b=([0-9a-f-]+)/i);
