@@ -1,5 +1,5 @@
 // ── GALLERY - desktop gallery + detail panel ─────────────
-import { logoUrl, catStyle, catColor, formatDate } from './config.js';
+import { logoUrl, catStyle, catColor, formatDate, highlightFor } from './config.js';
 import { filtered, selectedId, allBillboards } from './data.js';
 import { openLightbox } from './ui.js';
 import { observeFrame } from './crop.js';
@@ -50,7 +50,11 @@ export function renderGallery() {
       companyHtml = `<div class="card-company">${logoTag}<span class="card-company-name">${b.company_name}</span></div>`;
     }
 
+    const hl = highlightFor(b);
+    if (hl) card.classList.add('is-highlighted');
+
     body.innerHTML = `
+      ${hl ? `<div class="card-badge"><span class="card-badge-spark">\u2728</span>${hl.badge}</div>` : ''}
       <span class="card-category" style="${catStyle(b.category)}">${b.category || 'Uncategorized'}</span>
       ${companyHtml}
       ${b.ocr_text ? `<div class="card-ocr">${b.ocr_text}</div>` : ''}
@@ -123,6 +127,7 @@ export function renderDetailPopup() {
     ? `<a class="bb-company-name" href="${b.company_url}" target="_blank" rel="noopener">${b.company_name}</a>`
     : `<span class="bb-company-name">${b.company_name}</span>`;
 
+  const hl = highlightFor(b);
   const el = document.createElement('div');
   el.innerHTML = `
     <div class="bb-img-wrap">
@@ -137,6 +142,11 @@ export function renderDetailPopup() {
         ${nameTag}
       </div>` : ''}
       ${b.ocr_text ? `<div class="bb-ocr">${b.ocr_text}</div>` : ''}
+      ${hl ? `<div class="bb-highlight">
+        <div class="bb-highlight-title"><span class="bb-highlight-spark">\u2728</span>${hl.badge}</div>
+        <p class="bb-highlight-text">${hl.text}</p>
+        ${hl.link ? `<a class="bb-highlight-link" href="${hl.link}" target="_blank" rel="noopener">Visit ${b.company_name || 'their site'} \u2192</a>` : ''}
+      </div>` : ''}
       <div class="bb-meta"><span>📍 ${where}</span><span>${formatDate(b.captured_at)}</span></div>
     </div>`;
 

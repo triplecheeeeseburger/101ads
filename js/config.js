@@ -142,3 +142,28 @@ export function formatDate(iso, full = false) {
   const d = new Date(iso);
   return full ? d.toLocaleString() : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
+
+// ── FESTIVE HIGHLIGHTS ───────────────────────────────────
+// Hand-curated notes pinned to a single billboard, keyed by row id so a
+// highlight follows that exact board and not every ad the company runs.
+// Keep `badge` to ~3 words and `text` to one sentence. `until` is the last
+// day it shows (Pacific); a funding note goes stale, so always set one.
+export const HIGHLIGHTS = {
+  'f38221fb-935f-4e4c-b523-7a7a8fa20d52': {
+    badge: '$100M Series B',
+    text: 'Congratulations to DatologyAI on a $100M Series B at a $1B valuation.',
+    link: 'https://www.datologyai.com',
+    until: '2027-03-07'
+  }
+};
+
+export function highlightFor(b) {
+  const h = b && HIGHLIGHTS[b.id];
+  if (!h) return null;
+  if (h.until) {
+    // compare in Pacific so it expires on Dan's calendar, not the viewer's
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: PROJECT_TZ }).format(new Date());
+    if (today > h.until) return null;
+  }
+  return h;
+}

@@ -1,5 +1,5 @@
 // ── MOBILE - bottom sheet, cards, drag ───────────────────
-import { logoUrl, catStyle, formatDate } from './config.js';
+import { logoUrl, catStyle, formatDate, highlightFor } from './config.js';
 import { shareBillboard, SHARE_ICON } from './share.js';
 import { filtered, selectedId } from './data.js';
 import { openLightbox } from './ui.js';
@@ -58,7 +58,11 @@ export function renderMobileSheet() {
       mobileCompanyHtml = `<div class="mobile-company">${logoTag}<span class="mobile-company-name">${b.company_name}</span></div>`;
     }
 
+    const hl = highlightFor(b);
+    if (hl) card.classList.add('is-highlighted');
+
     cardBody.innerHTML = `
+      ${hl ? `<div class="card-badge"><span class="card-badge-spark">\u2728</span>${hl.badge}</div>` : ''}
       ${b.ocr_text ? `<div class="mobile-card-ocr">${b.ocr_text}</div>` : ''}
       ${mobileCompanyHtml}
       <div class="mobile-card-meta"><span style="${catStyle(b.category)};padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600;">${b.category || '?'}</span> · ${formatDate(b.captured_at)}</div>`;
@@ -100,6 +104,15 @@ export function renderMobileSheet() {
       ocrDiv.className = 'mobile-expanded-ocr';
       ocrDiv.textContent = b.ocr_text;
       expanded.appendChild(ocrDiv);
+    }
+
+    if (hl) {
+      const hlDiv = document.createElement('div');
+      hlDiv.className = 'bb-highlight';
+      hlDiv.innerHTML = `<div class="bb-highlight-title"><span class="bb-highlight-spark">\u2728</span>${hl.badge}</div>`
+        + `<p class="bb-highlight-text">${hl.text}</p>`
+        + (hl.link ? `<a class="bb-highlight-link" href="${hl.link}" target="_blank" rel="noopener">Visit ${b.company_name || 'their site'} \u2192</a>` : '');
+      expanded.appendChild(hlDiv);
     }
 
     const metaDiv = document.createElement('div');
