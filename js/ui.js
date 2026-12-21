@@ -151,6 +151,9 @@ export function initLightbox() {
 
 // ── ABOUT PANEL ──────────────────────────────────────────
 export function openAbout() {
+  // Keep the board count in the version footer honest without a redeploy.
+  const countEl = document.getElementById('aboutBoardCount');
+  if (countEl && allBillboards.length) countEl.textContent = allBillboards.length;
   document.getElementById('aboutPanel').classList.add('open');
   document.getElementById('aboutOverlay').classList.add('open');
 }
